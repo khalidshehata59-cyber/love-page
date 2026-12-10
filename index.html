@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى سمسمتي ❤️</title>
+    <!-- خط عربي رومانسي وأنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #2b0918 0%, #5c1434 50%, #1a050e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        /* شاشة الباسورد */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a050e 0%, #4a0e28 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        #lock-screen h2 {
+            font-family: 'Reem Kufi', sans-serif;
+            color: #ff7597;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        #lock-screen p {
+            color: #ffd6e0;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        #pass-input {
+            width: 80%;
+            max-width: 280px;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: 2px solid #ff4d79;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+        #unlock-btn {
+            background: linear-gradient(45deg, #ff4d79, #ff758f);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 121, 0.4);
+        }
+        #error-msg {
+            color: #ff9ebb;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            height: 20px;
+        }
+        /* تأثير القلوب الطائرة في الخلفية */
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: rgba(255, 77, 121, 0.4);
+            animation: floatUp 6s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        header {
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+        header h1 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2.5rem;
+            color: #ff7597;
+            text-shadow: 0 0 15px rgba(255, 117, 151, 0.5);
+        }
+        header p {
+            font-size: 1.1rem;
+            color: #ffd6e0;
+            margin-top: 10px;
+        }
+        /* قسم الفيديو */
+        .music-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .music-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #ffccd5;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* مع بعض للأبد */
+        .counter-box {
+            background: rgba(255, 77, 121, 0.15);
+            border: 1px solid #ff4d79;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .counter-box p {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff8fa3;
+        }
+        .infinity-symbol {
+            display: block;
+            font-size: 2.8rem;
+            line-height: 1;
+            color: #ff4d79;
+            margin-top: 6px;
+            text-shadow: 0 0 12px rgba(255, 77, 121, 0.6);
+        }
+        /* قسم الصور الكبير القابل للسحب أفقياً */
+        .gallery-wrapper {
+            margin-bottom: 30px;
+        }
+        .gallery {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .gallery::-webkit-scrollbar {
+            display: none;
+        }
+        .photo-card {
+            flex: 0 0 95%;
+            scroll-snap-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+        .photo-card p {
+            margin-top: 12px;
+            font-size: 1.05rem;
+            color: #ffe5ec;
+            font-weight: bold;
+        }
+        .photo-counter {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 14px;
+            background: rgba(255, 77, 121, 0.2);
+            border: 1px solid rgba(255, 77, 121, 0.5);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #ffd6e0;
+        }
+        .swipe-hint {
+            font-size: 0.85rem;
+            color: #ffb3c6;
+            margin-top: 6px;
+        }
+        /* رسالة الحب */
+        .love-letter {
+            background: rgba(0, 0, 0, 0.3);
+            border-right: 4px solid #ff4d79;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: right;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .love-letter h2 {
+            color: #ff7597;
+            margin-bottom: 10px;
+        }
+        /* زر المفاجأة */
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff4d79, #ff758f);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 121, 0.4);
+            transition: 0.3s;
+        }
+        .surprise-btn:active {
+            transform: scale(0.95);
+        }
+        #hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            color: #fff0f3;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة القفل بالباسورد -->
+    <div id="lock-screen">
+        <h2>مكاننا السري 🔒</h2>
+        <p>اكتبي تاريخ ميلادك عشان تفتحي المفاجأة ي سمسمتي ❤️</p>
+        <input type="password" id="pass-input" placeholder="اكتبي تاريخ ميلادك هنا...">
+        <button id="unlock-btn" onclick="checkPassword()">افتحي القلب</button>
+        <div id="error-msg"></div>
+    </div>
+
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <div class="container">
+        <header>
+            <h1>إلى سمسمتي ❤️</h1>
+            <p>كل لحظة معاكي هي أجمل حكاية في حياتي</p>
+        </header>
+
+        <!-- مشغل الفيديو -->
+        <div class="music-box">
+            <h3>🎬 أغنيتنا المفضلة</h3>
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/HnzCrbHNm40" 
+                    title="أغنيتنا المفضلة" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- مع بعض للأبد -->
+        <div class="counter-box">
+            <p>مع بعض للأبد ❤️</p>
+            <span class="infinity-symbol">∞</span>
+        </div>
+
+        <!-- معرض الـ 22 صورة القابل للسحب -->
+        <div class="gallery-wrapper">
+            <div class="gallery" id="gallery">
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/65y59dNC/IMG-20261210-WA0013.jpg" alt="صورة 1">
+                    <p>احلي سمسمه♥️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/7YdPbfxF/IMG-20261210-WA0014.jpg" alt="صورة 2">
+                    <p>أحلى ضحكة في الدنيا 😍</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/sgWjWsxJ/IMG-20261210-WA0015.jpg" alt="صورة 3">
+                    <p>دايماً منوره حياتي ❤️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/P5DXDTJQ/IMG-20261210-WA0016.jpg" alt="صورة 4">
+                    <p>ربنا يخليكي ليا ي نن عيني</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/sDvDVpRW/IMG-20261210-WA0009.jpg" alt="صورة 5">
+                    <p>أجمل صدفة في عمري ✨</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/C56hGKbc/IMG-20261210-WA0010.jpg" alt="صورة 6">
+                    <p>ضحكتك بترد فيا الروح ❤️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/9fjWtKwx/IMG-20261210-WA0023.jpg" alt="صورة 7">
+                    <p>قمر الدنيا كلها 🌙</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/SsSkH9rn/IMG-20261210-WA0020.jpg" alt="صورة 8">
+                    <p>وجودك جنبي بالدنيا وما فيها ♥️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/4dfsjc5y/IMG-20261210-WA0022.jpg" alt="صورة 9">
+                    <p>أحن قلب عرفته في حياتي 💕</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/rFKF8SLD/IMG-20261210-WA0012.jpg" alt="صورة 10">
+                    <p>كل يوم بحبك أكتر من اللي قبله ❤️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/qBZ4ZzCK/IMG-20261210-WA0042.jpg" alt="صورة 11">
+                    <p>أحلى ذكرياتنا سوا ✨</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/T1hG3XBm/IMG-20261210-WA0043.jpg" alt="صورة 12">
+                    <p>سندي وفرحة أيامي ♥️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/jdmqCLx2/IMG-20261210-WA0018.jpg" alt="صورة 13">
+                    <p>عيونك حكاية لوحدها 😍</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/cHx0P3mH/IMG-20261210-WA0021.jpg" alt="صورة 14">
+                    <p>نور عيني وحبيبتي ❤️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/DyJnVnqL/IMG-20261210-WA0054.jpg" alt="صورة 15">
+                    <p>معاكي كل وقت بيبقى أحلى 🌹</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/Wztj1Pxp/IMG-20261210-WA0034.jpg" alt="صورة 16">
+                    <p>أجمل إنسانة في الدنيا ♥️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/zXb8m8n2/IMG-20261210-WA0041.jpg" alt="صورة 17">
+                    <p>ربنا يديمك نعمة في حياتي 🤲🏻</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/fyFs3rh5/IMG-20261210-WA0040.jpg" alt="صورة 18">
+                    <p>قلبي مطمن طول ما إنتي معايا ❤️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/pV1R1pnx/IMG-20261210-WA0049.jpg" alt="صورة 19">
+                    <p>ست البنات كلهم 👑</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/J0tmzWSL/IMG-20261210-WA0051.jpg" alt="صورة 20">
+                    <p>فرحة قلبي وعمري الجاي ♥️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/hPzcFc9N/IMG-20261210-WA0053.jpg" alt="صورة 21">
+                    <p>بحبك قد الدنيا كلها ❤️</p>
+                </div>
+                <div class="photo-card">
+                    <img src="https://i.postimg.cc/8PJN8Nhd/IMG-20261210-WA0055.jpg" alt="صورة 22">
+                    <p>العمر كله سوا ي سمسمتي 💍♥️</p>
+                </div>
+            </div>
+            <div class="photo-counter" id="photo-counter">1 / 22</div>
+            <p class="swipe-hint">← اسحبي الصور يمين وشمال →</p>
+        </div>
+
+        <!-- رسالة الحب -->
+        <div class="love-letter">
+            <h2>رسالة من قلبي ليكي ي سمسمتي..</h2>
+            <p>
+                يمكن الكلام ميعبرش عن كل اللي جوايا، بس حبيت أعملك المكان الصغير ده عشان يفضل ذكرى لينا. 
+                إنتي مش بس حبيبتي، إنتي صاحبتي وأماني وأجمل صدفة حصلتلي. ربنا يخليكي ليا وميحرمنيش من وجودك أبدا ي نور عيني 🤲🏻♥️♥️♥️♥️.
+            </p>
+        </div>
+
+        <!-- زر المفاجأة -->
+        <button class="surprise-btn" onclick="showSurprise()">دوسي هنا عشان تشوفي مفاجأة 🎁</button>
+        <div id="hidden-message">
+            بحبك أكتر مما تتخيلي ي سمسمتي.. وكل سنة وإحنا مع بعض 🤲🏻♥️♥️♥️
+        </div>
+    </div>
+
+    <script>
+        // 1. كود التحقق من الباسورد
+        function checkPassword() {
+            const correctPass = "10/12";
+            const enteredPass = document.getElementById("pass-input").value.trim();
+            const errorMsg = document.getElementById("error-msg");
+
+            if (enteredPass === correctPass) {
+                document.getElementById("lock-screen").style.display = "none";
+            } else {
+                errorMsg.innerText = "الباسورد غلط ي سمسمتي.. حاولي تاني 🥺";
+                document.getElementById("pass-input").value = "";
+            }
+        }
+
+        // السماح بالفتح عند الضغط على Enter من الكيبورد
+        document.getElementById("pass-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // 2. تحديث عداد رقم الصورة أثناء السحب
+        const gallery = document.getElementById("gallery");
+        const cards = gallery.querySelectorAll(".photo-card");
+        const photoCounter = document.getElementById("photo-counter");
+
+        gallery.addEventListener("scroll", () => {
+            const center = gallery.scrollLeft + gallery.clientWidth / 2;
+            let closestIndex = 0;
+            let closestDist = Infinity;
+
+            cards.forEach((card, index) => {
+                const cardCenter = card.offsetLeft + card.clientWidth / 2;
+                const dist = Math.abs(center - cardCenter);
+                if (dist < closestDist) {
+                    closestDist = dist;
+                    closestIndex = index;
+                }
+            });
+
+            photoCounter.innerText = (closestIndex + 1) + " / " + cards.length;
+        });
+
+        // 3. كود إظهار الرسالة المخفية
+        function showSurprise() {
+            document.getElementById("hidden-message").style.display = "block";
+        }
+
+        // 4. كود القلوب الطائرة
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            heart.style.fontSize = Math.random() * 15 + 15 + "px";
+            document.getElementById("hearts-bg").appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
